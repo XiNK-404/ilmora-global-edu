@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="Frequently asked questions about studying abroad with ILMORA GLOBAL EDUCATION — applying to Malaysian universities, visas, accommodation and more.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p>Answers to the questions students and parents ask us most often.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="max-width:860px">
+        <div id="faq-list"></div>
+        <p style="text-align:center;color:var(--muted);font-size:0.88rem;margin-top:34px">
+          Didn't find your answer? <a href="contact.html" style="color:var(--gold-dark);font-weight:700">Send us your question</a> — we're happy to help.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Still Have Questions?</h2>
+        <p>Speak directly with a counsellor in a free, no-obligation consultation.</p>
+        <a href="contact.html" class="btn btn-gold">Free Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("faq-list").innerHTML =
+      window.FAQS.map((f) => window.Render.faqItem(f)).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Destinations — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="Explore study destinations with ILMORA GLOBAL EDUCATION — Malaysia as our main destination, plus opportunities across Europe, Asia and Oceania.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Study Destinations</h1>
+        <p>From Malaysia to Europe, Asia and Oceania — discover where your studies could take you.</p>
+      </div>
+    </section>
+
+    <!-- ===== Malaysia (main destination) ===== -->
+    <section>
+      <div class="container">
+        <div class="malaysia-hero reveal">
+          <span class="tag">★ Main Study Destination</span>
+          <h2>Study in Malaysia</h2>
+          <p id="my-intro"></p>
+          <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap">
+            <a href="universities.html" class="btn btn-gold">Browse Malaysian Universities</a>
+            <a href="contact.html" class="btn btn-outline-light">Enquire About Malaysia</a>
+          </div>
+        </div>
+
+        <div class="section-head reveal" style="margin-bottom:34px">
+          <span class="eyebrow">Why Study in Malaysia?</span>
+          <h2>A Smart Choice for Bangladeshi Students</h2>
+        </div>
+        <div class="grid grid-3" id="my-why"></div>
+
+        <div class="grid grid-2" style="margin-top:44px">
+          <div class="about-panel reveal">
+            <h3><span class="dot"></span>Higher Education Opportunities</h3>
+            <p id="my-edu"></p>
+          </div>
+          <div class="about-panel reveal">
+            <h3><span class="dot"></span>Universities &amp; Student Environment</h3>
+            <p>Malaysia hosts both well-established <strong>public universities</strong> and a wide range of <strong>private universities and university colleges</strong>, including respected Islamic universities. Campuses are modern and internationally oriented, with large communities of international students — including many from Bangladesh.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:26px">
+          <div class="card reveal"><div class="card-icon">📝</div><h3>Admission Guidance</h3><p>Help choosing the right university and program, and preparing accurate applications for your profile.</p></div>
+          <div class="card reveal"><div class="card-icon">🛂</div><h3>Student Visa Assistance</h3><p>Step-by-step guidance on documentation and the student visa application process.</p></div>
+          <div class="card reveal"><div class="card-icon">🏠</div><h3>Accommodation &amp; Arrival</h3><p>Hostel and rental guidance, airport pickup and support settling in after arrival.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Europe ===== -->
+    <section class="section-alt" id="europe">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Europe</span>
+          <h2>Study Destinations in Europe</h2>
+          <p>Established universities across the continent — each with its own strengths, culture and student lifestyle.</p>
+        </div>
+        <div class="grid grid-3" id="dest-europe"></div>
+      </div>
+    </section>
+
+    <!-- ===== Asia & Oceania ===== -->
+    <section id="asia-oceania">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Asia &amp; Oceania</span>
+          <h2>Study Destinations in Asia &amp; Oceania</h2>
+          <p>Dynamic, growing study destinations close to home — and further afield in Oceania.</p>
+        </div>
+        <div class="grid grid-4" id="dest-asia"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Not Sure Which Destination Suits You?</h2>
+        <p>Talk to our counsellors. We'll help you compare your options based on your qualifications, goals and budget.</p>
+        <a href="contact.html" class="btn btn-gold">Free Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const R = window.Render;
+      document.getElementById("my-intro").textContent = window.MALAYSIA_DETAILS.intro;
+      document.getElementById("my-edu").textContent = window.MALAYSIA_DETAILS.education;
+      document.getElementById("my-why").innerHTML = window.MALAYSIA_DETAILS.why
+        .map((w, i) => R.whyCard({ icon: ["🏅","💰","🌏","🗣️","✈️","🏙️"][i % 6], title: w.title, text: w.text })).join("");
+      document.getElementById("dest-europe").innerHTML =
+        window.DESTINATIONS.filter((d) => d.region === "europe").map((d) => R.destinationCard(d)).join("");
+      document.getElementById("dest-asia").innerHTML =
+        window.DESTINATIONS.filter((d) => d.region === "asia").map((d) => R.destinationCard(d)).join("");
+    })();
+  </script>
+</body>
+</html>

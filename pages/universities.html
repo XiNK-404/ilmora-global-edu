@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malaysian Universities — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="Directory of Malaysian universities — private, Islamic and public — that international students can enquire about through ILMORA GLOBAL EDUCATION.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Malaysian Universities</h1>
+        <p>Explore private, Islamic and public universities in Malaysia. Enquire about any university and we'll guide you from there.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cat-filter" id="cat-filter" role="group" aria-label="Filter universities by category">
+          <button data-cat="all" class="active">All Universities</button>
+          <button data-cat="private">Private Universities</button>
+          <button data-cat="islamic">Islamic Universities</button>
+          <button data-cat="public">Public Universities</button>
+        </div>
+
+        <!-- Category sections -->
+        <div id="uni-sections"></div>
+
+        <p style="text-align:center;color:var(--muted);font-size:0.88rem;max-width:760px;margin:30px auto 0">
+          Note: University names, categories and operating status should be verified against official sources before any
+          application is submitted. Logos are shown as neutral text placeholders — no official partnership with any
+          university is implied. Rankings, tuition fees and admission requirements are intentionally not listed.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Found a University You Like?</h2>
+        <p>Tell us which university or program interests you and we'll guide you through the next steps.</p>
+        <a href="contact.html" class="btn btn-gold">Enquire Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const R = window.Render;
+      const U = window.UNIVERSITIES;
+      const sectionsEl = document.getElementById("uni-sections");
+
+      sectionsEl.innerHTML = window.UNI_CATEGORIES.map((cat) => `
+        <div class="uni-section" data-cat="${cat.id}" style="margin-bottom:52px">
+          <div class="section-head" style="text-align:left;margin:0 0 28px">
+            <span class="eyebrow">${cat.label}</span>
+            <h2 style="font-size:1.6rem">${cat.label} <span style="color:var(--muted);font-weight:400;font-size:1rem">(${U[cat.id].length})</span></h2>
+            <p style="text-align:left">${cat.blurb}</p>
+          </div>
+          <div class="grid grid-4">
+            ${U[cat.id].map((u) => R.uniCard({ ...u, category: cat.id },
+              { private: "Private University", islamic: "Islamic University", public: "Public University" }[cat.id])).join("")}
+          </div>
+        </div>`).join("");
+
+      // Category filtering
+      const filter = document.getElementById("cat-filter");
+      filter.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        filter.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        sectionsEl.querySelectorAll(".uni-section").forEach((sec) => {
+          sec.style.display = (cat === "all" || sec.dataset.cat === cat) ? "" : "none";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

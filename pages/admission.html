@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Process — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="The 8-step admission process with ILMORA GLOBAL EDUCATION: consultation, university selection, documents, application, offer letter, visa, travel preparation and arrival support.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Admission Process</h1>
+        <p>Eight clear steps take you from your first consultation to life as an international student.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="process-grid" id="steps-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container" style="max-width:860px">
+        <div class="section-head reveal">
+          <span class="eyebrow">Good to Know</span>
+          <h2>What to Expect</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="about-panel reveal"><h3><span class="dot"></span>Timelines vary</h3><p>Each university and destination has its own application timeline. We'll help you plan ahead so no deadline is missed.</p></div>
+          <div class="about-panel reveal"><h3><span class="dot"></span>Decisions belong to universities</h3><p>Admission and visa decisions are made by universities and immigration authorities. We make sure your preparation and paperwork are as strong as possible.</p></div>
+          <div class="about-panel reveal"><h3><span class="dot"></span>Parents are always welcome</h3><p>We encourage parents and guardians to join consultations — studying abroad is a family decision, and everyone deserves clear information.</p></div>
+          <div class="about-panel reveal"><h3><span class="dot"></span>Support doesn't end at departure</h3><p>From airport pickup to settling in, our on-site student support continues after you arrive at your destination.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Start with Step One — It's Free</h2>
+        <p>Book your initial consultation and let's map out your journey together.</p>
+        <a href="contact.html" class="btn btn-gold">Book a Free Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("steps-grid").innerHTML =
+      window.ADMISSION_STEPS.map((s) => window.Render.stepCard(s)).join("");
+  </script>
+</body>
+</html>

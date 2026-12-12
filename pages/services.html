@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="Services from ILMORA GLOBAL EDUCATION: university admission assistance, student visa guidance, accommodation, medical checkup help, airport pickup, pre-departure and on-site student support.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Our Services</h1>
+        <p>Support at every stage of your study abroad journey — from admission to arrival and beyond.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="grid grid-3" id="services-grid"></div>
+        <p style="text-align:center;color:var(--muted);font-size:0.88rem;max-width:720px;margin:36px auto 0">
+          Please note: we provide guidance and assistance throughout these processes. Final admission and visa
+          decisions are made by universities and immigration authorities.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Need Help with Any of These Services?</h2>
+        <p>Contact us today and tell us where you are in your study abroad journey — we'll take it from there.</p>
+        <a href="contact.html" class="btn btn-gold">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("services-grid").innerHTML =
+      window.SERVICES.map((s) => window.Render.serviceCard(s)).join("");
+  </script>
+</body>
+</html>

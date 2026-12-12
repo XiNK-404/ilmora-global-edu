@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — ILMORA GLOBAL EDUCATION</title>
+  <meta name="description" content="Contact ILMORA GLOBAL EDUCATION in Chattagram, Bangladesh — send an enquiry about studying abroad and book a free consultation.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Send us an enquiry or visit our office in Chattagram — we're ready to help you plan your study abroad journey.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-grid">
+        <!-- ===== Enquiry form ===== -->
+        <div class="contact-form-card">
+          <h2 style="font-size:1.5rem;margin-bottom:8px">Send an Enquiry</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:24px">Fill in the form and our counsellors will get back to you.</p>
+
+          <!-- Frontend demo notice — remove when a real backend/email integration is configured -->
+          <div class="form-success" id="form-success">
+            ✔ Thank you! Your enquiry has been recorded. Our counsellors will contact you soon.
+          </div>
+          <p class="form-note" style="margin-top:0;margin-bottom:18px">
+            Note: this form currently provides feedback on this page only — online enquiry delivery will be
+            connected when the agency's email/backend integration is configured.
+          </p>
+
+          <form id="enquiry-form" novalidate>
+            <div class="form-group">
+              <label for="f-name">Student Name *</label>
+              <input type="text" id="f-name" name="name" placeholder="Full name" autocomplete="name">
+              <div class="field-error">Please enter the student's name.</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-phone">Phone Number *</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="e.g. +880 1XXX-XXXXXX" autocomplete="tel">
+                <div class="field-error">Please enter a valid phone number (at least 8 digits).</div>
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email Address *</label>
+                <input type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email">
+                <div class="field-error">Please enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-destination">Preferred Destination</label>
+                <select id="f-destination" name="destination">
+                  <option value="">Select a destination</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="f-level">Preferred Study Level</label>
+                <select id="f-level" name="level">
+                  <option value="">Select a study level</option>
+                  <option>Foundation</option>
+                  <option>Diploma</option>
+                  <option>Bachelor's Degree</option>
+                  <option>Master's Degree</option>
+                  <option>PhD / Doctoral</option>
+                  <option>Other / Not sure yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-message">Message *</label>
+              <textarea id="f-message" name="message" placeholder="Tell us about your academic background and what you're looking for..."></textarea>
+              <div class="field-error">Please write a short message (at least 10 characters).</div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%">Submit Enquiry</button>
+          </form>
+        </div>
+
+        <!-- ===== Contact info ===== -->
+        <div class="contact-info-card">
+          <h3>Get in Touch</h3>
+          <!-- PLACEHOLDERS: replace with the agency's real details in js/data.js -->
+          <div class="contact-line">
+            <span class="ci-icon">📞</span>
+            <span><span class="ci-label">Phone</span><br><span class="ci-value" id="ci-phone"></span></span>
+          </div>
+          <div class="contact-line">
+            <span class="ci-icon">💬</span>
+            <span><span class="ci-label">WhatsApp</span><br><span class="ci-value" id="ci-whatsapp"></span></span>
+          </div>
+          <div class="contact-line">
+            <span class="ci-icon">✉️</span>
+            <span><span class="ci-label">Email</span><br><span class="ci-value" id="ci-email"></span></span>
+          </div>
+          <div class="contact-line">
+            <span class="ci-icon">📍</span>
+            <span><span class="ci-label">Office Address</span><br><span class="ci-value" id="ci-address"></span></span>
+          </div>
+          <div class="contact-line">
+            <span class="ci-icon">🕐</span>
+            <span><span class="ci-label">Office Hours</span><br><span class="ci-value">Saturday – Thursday (hours to be confirmed)</span></span>
+          </div>
+          <div class="social-row">
+            <a href="#" id="soc-fb" aria-label="Facebook" title="Facebook">f</a>
+            <a href="#" id="soc-ig" aria-label="Instagram" title="Instagram">in</a>
+            <a href="#" id="soc-li" aria-label="LinkedIn" title="LinkedIn">LI</a>
+            <a href="#" id="soc-yt" aria-label="YouTube" title="YouTube">▶</a>
+          </div>
+          <div class="map-placeholder">🗺️ Google Maps location will be embedded here once the full office address is provided.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const c = window.SITE_CONTACT;
+      // Fill contact placeholders
+      document.getElementById("ci-phone").textContent = c.phone;
+      document.getElementById("ci-whatsapp").textContent = c.whatsappDisplay + " (to be confirmed)";
+      document.getElementById("ci-email").textContent = c.email;
+      document.getElementById("ci-address").textContent = c.address;
+      document.getElementById("soc-fb").href = c.facebook;
+      document.getElementById("soc-ig").href = c.instagram;
+      document.getElementById("soc-li").href = c.linkedin;
+      document.getElementById("soc-yt").href = c.youtube;
+
+      // Populate destinations dropdown
+      const sel = document.getElementById("f-destination");
+      sel.insertAdjacentHTML("beforeend", '<option value="Malaysia">Malaysia (Main Destination)</option>');
+      window.DESTINATIONS.forEach((d) => {
+        sel.insertAdjacentHTML("beforeend", `<option value="${d.name}">${d.name}</option>`);
+      });
+
+      // Pre-fill from query params (e.g. Enquire Now buttons)
+      const params = new URLSearchParams(location.search);
+      if (params.get("destination")) sel.value = params.get("destination");
+      const subject = params.get("subject");
+      if (subject) document.getElementById("f-message").value = subject + " — please send me more details.";
+
+      // ----- Frontend validation -----
+      const form = document.getElementById("enquiry-form");
+      const success = document.getElementById("form-success");
+      const groups = {
+        name: document.getElementById("f-name"),
+        phone: document.getElementById("f-phone"),
+        email: document.getElementById("f-email"),
+        message: document.getElementById("f-message"),
+      };
+      const validators = {
+        name: (v) => v.trim().length >= 2,
+        phone: (v) => (v.replace(/\D/g, "").length >= 8),
+        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+        message: (v) => v.trim().length >= 10,
+      };
+      const mark = (key, ok) => groups[key].closest(".form-group").classList.toggle("invalid", !ok);
+
+      Object.keys(groups).forEach((key) => {
+        groups[key].addEventListener("input", () => {
+          if (groups[key].closest(".form-group").classList.contains("invalid")) {
+            mark(key, validators[key](groups[key].value));
+          }
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let ok = true, firstBad = null;
+        Object.keys(groups).forEach((key) => {
+          const valid = validators[key](groups[key].value);
+          mark(key, valid);
+          if (!valid) { ok = false; firstBad = firstBad || groups[key]; }
+        });
+        if (!ok) { firstBad.focus(); success.style.display = "none"; return; }
+        // No backend configured yet — show frontend feedback only.
+        success.style.display = "block";
+        form.reset();
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    })();
+  </script>
+</body>
+</html>
